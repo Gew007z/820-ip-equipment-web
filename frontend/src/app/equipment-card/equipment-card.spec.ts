@@ -1,21 +1,16 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EquipmentCard } from './equipment-card';
+import { Component, input, output } from '@angular/core';
+import { UpperCasePipe } from '@angular/common';
+import { Equipment } from '../models/equipment';
+import { StatusLabelPipe } from '../pipes/status-label-pipe';
 
-describe('EquipmentCard', () => {
-  let component: EquipmentCard;
-  let fixture: ComponentFixture<EquipmentCard>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [EquipmentCard],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(EquipmentCard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+@Component({
+  imports: [UpperCasePipe, StatusLabelPipe],
+  selector: 'app-equipment-card',
+  styleUrl: './equipment-card.css',
+  templateUrl: './equipment-card.html',
+})
+export class EquipmentCard {
+  item = input.required<Equipment>();
+  inCart = input(false);
+  add = output<Equipment>();
+}

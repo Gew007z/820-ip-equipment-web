@@ -1,5 +1,4 @@
 <h1>{{ title }}</h1>
-
 <div class="layout">
   <div>
     <div class="toolbar">
@@ -10,8 +9,7 @@
 
     <section class="card-grid">
       @for (item of filtered; track item.id) {
-        <app-equipment-card [item]="item" [inCart]="isInCart(item)"
-                            (add)="onAdd($event)" />
+        <app-equipment-card [item]="item" [inCart]="isInCart(item)" (add)="onAdd($event)" />
       } @empty {
         <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
       }
@@ -20,6 +18,7 @@
 
   <aside class="cart">
     <h2>รายการที่จะยืม ({{ cartCount() }})</h2>
+    <p class="date">วันที่ขอยืม: {{ today | date: 'd MMMM y' }}</p>
     @for (item of cart(); track item.id) {
       <div class="cart-item">
         <span>{{ item.name }}</span>
